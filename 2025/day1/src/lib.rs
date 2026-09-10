@@ -37,17 +37,15 @@ pub fn solve_part_1(input: Vec<&str>) -> u64 {
                 } else {
                     dial -= rotate;
                 }
-                if dial == 0 {
-                    result += 1;
-                }
             }
             Rotation::Right(rotate) => {
                 let rotate = rotate % 100;
+
                 dial = (dial + rotate) % 100;
-                if dial == 0 {
-                    result += 1;
-                }
             }
+        }
+        if dial == 0 {
+            result += 1;
         }
     }
 

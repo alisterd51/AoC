@@ -215,7 +215,7 @@ fn solve(buttons: &[Vec<usize>], c: &[u64], r: u64) -> Option<Vec<u64>> {
                     let factor = matrix[i][col];
                     if factor.abs() > 1e-9 {
                         for j in col..cols {
-                            matrix[i][j] -= factor * matrix[pivot_row][j];
+                            matrix[i][j] = factor.mul_add(-matrix[pivot_row][j], matrix[i][j]);
                         }
                     }
                 }
