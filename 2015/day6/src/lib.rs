@@ -49,15 +49,15 @@ pub fn parse_instructions(input: &str) -> Vec<Instruction> {
 
 #[must_use]
 pub fn solve_part_1(instructions: &[Instruction]) -> usize {
-    let mut map = vec![[false; 1000]; 1000].into_boxed_slice();
+    let mut map = vec![[false; 1000]; 1000];
 
     for instruction in instructions {
-        for y in instruction.a.y..=instruction.b.y {
-            for x in instruction.a.x..=instruction.b.x {
+        for row in &mut map[instruction.a.y..=instruction.b.y] {
+            for light in &mut row[instruction.a.x..=instruction.b.x] {
                 match instruction.switch {
-                    Switch::TurnOn => map[y][x] = true,
-                    Switch::TurnOff => map[y][x] = false,
-                    Switch::Toggle => map[y][x] = !map[y][x],
+                    Switch::TurnOn => *light = true,
+                    Switch::TurnOff => *light = false,
+                    Switch::Toggle => *light = !*light,
                 }
             }
         }
@@ -68,15 +68,15 @@ pub fn solve_part_1(instructions: &[Instruction]) -> usize {
 
 #[must_use]
 pub fn solve_part_2(instructions: &[Instruction]) -> usize {
-    let mut map = vec![[0usize; 1000]; 1000].into_boxed_slice();
+    let mut map = vec![[0usize; 1000]; 1000];
 
     for instruction in instructions {
-        for y in instruction.a.y..=instruction.b.y {
-            for x in instruction.a.x..=instruction.b.x {
+        for row in &mut map[instruction.a.y..=instruction.b.y] {
+            for light in &mut row[instruction.a.x..=instruction.b.x] {
                 match instruction.switch {
-                    Switch::TurnOn => map[y][x] += 1,
-                    Switch::TurnOff => map[y][x] = map[y][x].saturating_sub(1),
-                    Switch::Toggle => map[y][x] += 2,
+                    Switch::TurnOn => *light += 1,
+                    Switch::TurnOff => *light = light.saturating_sub(1),
+                    Switch::Toggle => *light += 2,
                 }
             }
         }
